@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block title %}Character Profile • AniHub{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Cyber-Input Styling (Matches Login/Register) */
+  .anime-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(99, 102, 241, 0.2) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.85rem 1.25rem !important;
+    color: #f8fafc !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  .anime-input:focus {
+    outline: none !important;
+    border-color: #6366f1 !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3) !important;
+  }
+
+  /* Specific styling for file inputs */
+  input[type="file"] {
+    background: rgba(99, 102, 241, 0.05);
+    padding: 10px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .profile-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Background logic similar to login */
+  .signin-bg {
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.2), transparent),
+                radial-gradient(circle at bottom left, rgba(244, 63, 94, 0.15), transparent),
+                #020617;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="signin-bg absolute inset-0"></div>
+</div>
+
+<div class="relative z-10 pt-28 pb-20 max-w-4xl mx-auto px-4">
+    
+    <div class="mb-10 flex items-end gap-6">
+        <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-2xl blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
+            <div class="relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-slate-800 bg-slate-900">
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" class="w-full h-full object-cover" alt="Avatar">
+                {% else %}
+                    <div class="w-full h-full flex items-center justify-center">
+                        <i class="fas fa-user-ninja text-slate-700 text-3xl"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div>
+            <h1 class="font-anime text-4xl text-white italic tracking-tighter">
+                CHARACTER <span class="text-indigo-500">PROFILE</span>
+            </h1>
+            <p class="text-slate-500 font-black uppercase tracking-[0.3em] text-[10px] mt-1">User ID: {{ user.username }}</p>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {% csrf_token %}
+
+        <div class="profile-card rounded-3xl p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+                <i class="fas fa-id-card text-5xl text-indigo-400"></i>
+            </div>
+            
+            <h3 class="text-indigo-400 font-black uppercase tracking-widest text-xs mb-6 flex items-center gap-2">
+                <span class="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></span>
+                Identity Data
+            </h3>
+
+            <div class="space-y-5">
+                {% for field in u_form %}
+                <div class="group/input">
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1 transition-colors group-focus-within/input:text-white">
+                        {{ field.label }}
+                    </label>
+                    <div class="relative">
+                        {{ field }}
+                    </div>
+                    {% for error in field.errors %}
+                        <p class="mt-2 text-[10px] text-rose-500 font-bold uppercase tracking-wider bg-rose-500/10 p-2 rounded border-l-2 border-rose-500">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="profile-card rounded-3xl p-8 relative overflow-hidden">
+             <div class="absolute top-0 right-0 p-4 opacity-10">
+                <i class="fas fa-user-gear text-5xl text-indigo-400"></i>
+            </div>
+
+            <h3 class="text-indigo-400 font-black uppercase tracking-widest text-xs mb-6 flex items-center gap-2">
+                <span class="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></span>
+                Visual Data
+            </h3>
+
+            <div class="space-y-5">
+                {% for field in p_form %}
+                <div class="group/input">
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1 transition-colors group-focus-within/input:text-white">
+                        {{ field.label }}
+                    </label>
+                    <div class="relative">
+                        {{ field }}
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <div class="pt-6">
+                    <button type="submit" class="w-full group relative py-4 bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.3em] rounded-xl overflow-hidden transition-all hover:bg-indigo-500 active:scale-95 shadow-lg shadow-indigo-900/40">
+                        <span class="relative z-10 flex items-center justify-center gap-2">
+                            Update Attributes <i class="fas fa-sync-alt text-[10px]"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Injects the CSS classes to Django's auto-generated fields
+    document.querySelectorAll('input, select, textarea').forEach(input => {
+      if(input.type !== 'submit' && input.type !== 'checkbox' && input.type !== 'radio') {
+          input.classList.add('anime-input');
+      }
+    });
+</script>
+{% endblock %}

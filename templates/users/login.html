@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Sign In • AniHub{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ... (keep your existing animations) ... */
+
+  /* 1. Improved Cyber-Input Styling */
+  .anime-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(99, 102, 241, 0.2) !important;
+    border-radius: 0.75rem !important;
+    padding: 1rem 1.25rem !important;
+    color: #f8fafc !important;
+    font-size: 0.875rem !important;
+    letter-spacing: 0.05em !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .anime-input:hover {
+    border-color: rgba(99, 102, 241, 0.5) !important;
+    background: rgba(30, 41, 59, 0.8) !important;
+  }
+
+  .anime-input:focus {
+    outline: none !important;
+    border-color: #6366f1 !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3), inset 0 0 10px rgba(99, 102, 241, 0.1) !important;
+    transform: translateY(-2px);
+  }
+
+  /* Placeholder Styling */
+  .anime-input::placeholder {
+    color: #475569 !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* Keep your background and card styles from before */
+  .signin-bg {
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.2), transparent),
+                radial-gradient(circle at bottom left, rgba(244, 63, 94, 0.15), transparent),
+                #020617;
+  }
+
+  .character-silhouette {
+    position: fixed; /* Changed to fixed so it stays in place relative to the window */
+    bottom: -50px;
+    right: -50px;
+    opacity: 0.15;
+    height: 90vh;
+    z-index: 0;
+    pointer-events: none;
+    animation: float-slow 10s ease-in-out infinite;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="signin-bg absolute inset-0"></div>
+    <img src="https://www.pngall.com/wp-content/uploads/5/Anime-Girl-PNG-Free-Download.png" class="character-silhouette hidden lg:block">
+</div>
+
+<div class="relative z-10 pt-32 pb-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+  <div class="max-w-md w-full mx-auto">
+    
+    <div class="text-center mb-10 group">
+      <div class="relative inline-block transition-transform duration-500 group-hover:scale-110">
+        <div class="absolute -inset-4 bg-indigo-500/20 rounded-full blur-2xl"></div>
+        <div class="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-slate-900 border border-indigo-500/50 shadow-[0_0_30px_rgba(99,102,241,0.3)] mb-4">
+          <i class="fas fa-bolt text-indigo-400 text-3xl animate-pulse"></i>
+        </div>
+      </div>
+      <h1 class="font-anime text-5xl tracking-tighter italic">
+        <span class="text-white">ANI</span><span class="text-indigo-500">HUB</span>
+      </h1>
+      <p class="mt-3 text-slate-500 font-black uppercase tracking-[0.3em] text-[10px]">Initialize Authentication</p>
+    </div>
+
+    <div class="glow-card rounded-3xl overflow-hidden shadow-2xl relative">
+      <div class="hud-corner top-0 left-0 border-t-2 border-l-2 m-4 border-indigo-500/50"></div>
+      <div class="hud-corner bottom-0 right-0 border-b-2 border-r-2 m-4 border-indigo-500/50"></div>
+
+      <div class="px-8 py-12">
+        <form class="space-y-6" method="post">
+          {% csrf_token %}
+          <div class="space-y-5">
+            {% for field in form %}
+              <div class="group/input">
+                <label class="block text-[10px] font-black text-indigo-300 uppercase tracking-widest mb-2 ml-1">
+                  {{ field.label }}
+                </label>
+                <div class="relative">
+                  {{ field }}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.3em] rounded-xl hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
+            Enter Portal
+          </button>
+        </form>
+
+        <div class="mt-10 pt-8 border-t border-slate-800/50 text-center">
+          <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+            New Traveler? <a href="{% url 'users:register' %}" class="text-indigo-400 hover:text-white ml-2">Register Now</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // This ensures the Django auto-generated fields get our special class
+  document.querySelectorAll('input').forEach(input => {
+    if(input.type !== 'submit' && input.type !== 'checkbox') {
+        input.classList.add('anime-input');
+        input.placeholder = "Awaiting Input...";
+    }
+  });
+</script>
+{% endblock %}

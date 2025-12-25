@@ -1,0 +1,44 @@
+<!-- templates/partials/_footer.html -->
+<footer class="mt-auto border-t border-gray-900/50 py-12">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-sm text-gray-500">
+      <div>
+        <h3 class="font-semibold text-gray-300 mb-3">AniHub</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white transition">About</a></li>
+          <li><a href="#" class="hover:text-white transition">Blog</a></li>
+          <li><a href="#" class="hover:text-white transition">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-300 mb-3">Discover</h3>
+        <ul class="space-y-2">
+          <li><a href="/browse/anime" class="hover:text-white transition">Anime</a></li>
+          <li><a href="/browse/manga" class="hover:text-white transition">Manga</a></li>
+          <li><a href="/seasonal" class="hover:text-white transition">Seasonal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-300 mb-3">Support</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+          <li><a href="#" class="hover:text-white transition">API Docs</a></li>
+          <li><a href="#" class="hover:text-white transition">Report Issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-300 mb-3">Legal</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+          <li><a href="#" class="hover:text-white transition">Terms</a></li>
+          <li><a href="#" class="hover:text-white transition">DMCA</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-gray-900/30 text-center text-gray-600 text-sm">
+      <p>© {% now "Y" %} AniHub. Not affiliated with any anime studio or publisher.</p>
+      <p class="mt-1 text-xs">Built with ❤️ and Django • Data from Jikan & MangaDex APIs</p>
+    </div>
+  </div>
+</footer>
