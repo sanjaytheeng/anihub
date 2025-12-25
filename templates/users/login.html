@@ -57,6 +57,57 @@
     pointer-events: none;
     animation: float-slow 10s ease-in-out infinite;
   }
+
+   .forgot-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 800;
+    color: #6366f1;
+    text-decoration: none;
+    position: relative;
+    padding: 0.25rem 0;
+    transition: all 0.3s ease;
+  }
+
+  .forgot-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #6366f1, transparent);
+    transition: width 0.4s ease;
+  }
+
+  .forgot-link:hover {
+    color: #818cf8;
+    text-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+  }
+
+  .forgot-link:hover::after {
+    width: 100%;
+  }
+
+  .forgot-link i {
+    margin-left: 0.25rem;
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+  }
+
+  .forgot-link:hover i {
+    transform: translateX(3px);
+  }
+
+  .hud-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+  }
+
 </style>
 {% endblock %}
 
@@ -89,18 +140,32 @@
       <div class="px-8 py-12">
         <form class="space-y-6" method="post">
           {% csrf_token %}
-          <div class="space-y-5">
-            {% for field in form %}
-              <div class="group/input">
-                <label class="block text-[10px] font-black text-indigo-300 uppercase tracking-widest mb-2 ml-1">
-                  {{ field.label }}
-                </label>
-                <div class="relative">
-                  {{ field }}
-                </div>
-              </div>
-            {% endfor %}
-          </div>
+<div class="space-y-5">
+  {% for field in form %}
+    <div class="group/input">
+      <label class="block text-[10px] font-black text-indigo-300 uppercase tracking-widest mb-2 ml-1">
+        {{ field.label }}
+      </label>
+      <div class="relative">
+        {{ field }}
+      </div>
+      
+      {% if field.name == 'password' %}
+        <div class="flex justify-end">
+          <a href="{% url 'users:password_reset' %}" class="forgot-link">
+            <span class="text-indigo-400/50 ml-1">RESET</span> <i class="fas fa-redo-alt text-[8px]"></i>
+          </a>
+        </div>
+      {% endif %}
+
+      {% for error in field.errors %}
+        <p class="mt-2 text-[10px] text-rose-500 font-bold uppercase tracking-wider bg-rose-500/10 p-2 rounded border-l-2 border-rose-500">
+          {{ error }}
+        </p>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
 
           <button type="submit" class="w-full py-4 bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.3em] rounded-xl hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
             Enter Portal
